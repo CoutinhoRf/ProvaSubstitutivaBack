@@ -14,6 +14,8 @@ public class GerenciaService {
         return emprestaRepository.findAll();
     }
 
+
+
     public Gerencia criar(GerenciasDto dto) {
         return emprestaRepository.save(Gerencia.fromDto(dto));
     }
