@@ -13,7 +13,7 @@ public class GerenciasDto {
     private LocalDate dataGerenciação;
     private String avliadoEmail;
     private String descricao;
-    private Prioridade prioridade;
+    private String local;
 
 
 }

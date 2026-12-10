@@ -19,6 +19,11 @@ public class GerenciaController {
         return gerenciaService.listarTodas();
     }
 
+    @DeleteMapping("/{id}")
+    public void deletar(@PathVariable Integer id) {
+        gerenciaService.deletar(id);
+    }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Gerencia criar(@RequestBody GerenciasDto gerencia,

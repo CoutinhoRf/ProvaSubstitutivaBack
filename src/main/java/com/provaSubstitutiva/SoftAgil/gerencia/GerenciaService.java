@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 @Service
 public class GerenciaService {
+    @Autowired
+    private GerenciaRepository gerenciaRepository;
 
     @Autowired
     private GerenciaRepository emprestaRepository;
@@ -14,7 +16,13 @@ public class GerenciaService {
         return emprestaRepository.findAll();
     }
 
-
+    public boolean deletar(Integer id) {
+        if (gerenciaRepository.existsById(id)) {
+            gerenciaRepository.deleteById(id);
+            return true;
+        }
+        return false;
+    }
 
     public Gerencia criar(GerenciasDto dto) {
         return emprestaRepository.save(Gerencia.fromDto(dto));

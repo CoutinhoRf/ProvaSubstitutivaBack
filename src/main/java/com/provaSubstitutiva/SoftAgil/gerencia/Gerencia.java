@@ -18,7 +18,7 @@ public class Gerencia {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
     private String titulo;
-    private String prioridade;
+    private String local;
     private String avliadoEmail;
     private String descricao;
     private LocalDate dataGerenciação;
@@ -29,9 +29,8 @@ public class Gerencia {
         jogo.setAvliadoEmail(dto.getAvliadoEmail());
         jogo.setDescricao(dto.getDescricao());
         jogo.setDataGerenciação(dto.getDataGerenciação());
-        if (dto.getPrioridade() != null) {
-            jogo.setPrioridade(dto.getPrioridade().name());
-        }
+        jogo.setLocal(dto.getLocal());
+
         return jogo;
     }
 }
